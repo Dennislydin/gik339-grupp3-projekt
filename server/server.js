@@ -22,7 +22,7 @@ server.get("/movies", (req, res) => {
     const rows = db.prepare("SELECT * FROM movies;").all();
     res.status(200).json(rows);
   } catch (error) {
-    res.status(404).json(error);
+    res.status(404).json("Filmerna hittades inte.");
   } finally {
     db.close();
   }
@@ -36,10 +36,14 @@ server.post("/movies", (req, res) => {
       .prepare(
         "INSERT INTO movies (title, genre, description, rating) VALUES (?,?,?,?);",
       )
-      .run(data.tilte, data.ganre, data.description, data.rating);
-    res.status(201).json(data);
+      .run(data.title, data.ganre, data.description, data.rating);
+    res.status(201).json({
+      status: "201: Created",
+      resource: data,
+      header: Location,
+    });
   } catch (error) {
-    res.status(422).json(error);
+    res.status(422).json("Gick inte att spara ny film.");
   } finally {
     db.close();
   }
@@ -52,9 +56,9 @@ server.delete("/movies/", (req, res) => {
     const dataDelete = db
       .prepare("DELETE FROM movies WHERE id = ?;")
       .run(data.id);
-    res.status(200).json(data);
+    res.status(200).json(`${data.title} togs bort.`);
   } catch (error) {
-    res.status(400).json(error);
+    res.status(400).json("Gick inte att ta bort filmen.");
   } finally {
     db.close();
   }
