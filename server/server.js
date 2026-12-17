@@ -16,16 +16,46 @@ server
 server.listen(3000, () => console.log("Kör på port 3000"));
 
 server.get("/movies", (req, res) => {
+  const data = req.body;
   const db = new Database("./movies.db");
-  db.close();
+  try {
+    const rows = db.prepare("SELECT * FROM movies;").all();
+    res.status(200).json(rows);
+  } catch (error) {
+    res.status(404).json(error);
+  } finally {
+    db.close();
+  }
 });
 
 server.post("/movies", (req, res) => {
+  const data = req.body;
   const db = new Database("./movies.db");
-  db.close();
+  try {
+    const rows = db
+      .prepare(
+        "INSERT INTO movies (title, genre, description, rating) VALUES (?,?,?,?);",
+      )
+      .run(data.tilte, data.ganre, data.description, data.rating);
+    res.status(201).json(data);
+  } catch (error) {
+    res.status(422).json(error);
+  } finally {
+    db.close();
+  }
 });
 
-server.delete("/movies", (req, res) => {
+server.delete("/movies/", (req, res) => {
   const db = new Database("./movies.db");
-  db.close();
+  const data = req.body;
+  try {
+    const dataDelete = db
+      .prepare("DELETE FROM movies WHERE id = ?;")
+      .run(data.id);
+    res.status(200).json(data);
+  } catch (error) {
+    res.status(400).json(error);
+  } finally {
+    db.close();
+  }
 });
