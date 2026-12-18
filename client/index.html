@@ -3,9 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>DuckFlix Movie Rating</title>
+    <style>
+      .hidden {
+        display: none;
+      }
+    </style>
   </head>
   <body>
+    <h1>DuckFlix Movie Rating</h1>
+    <nav>
+      <button class="navBtn" id="navHomeBtn" param="homePage">Home</button>
+      <button class="navBtn" id="navLibraryBtn" param="libraryPage">
+        Library
+      </button>
+      <button class="navBtn" id="navCreateBtn" param="createPage">
+        Add movie
+      </button>
+      <button class="navBtn" id="navDeleteBtn" param="deletePage">
+        Delete movie
+      </button>
+    </nav>
+    <main class="page" id="homePage">
+      <div><p>Home</p></div>
+    </main>
+    <main class="page" id="createPage">
+      <div><p>Hej</p></div>
+    </main>
+    <main class="page" id="libraryPage">
+      <div><p>Då</p></div>
+    </main>
+    <main class="page" id="deletePage">
+      <div><p>Delete</p></div>
+    </main>
     <script src="script.js"></script>
   </body>
 </html>
