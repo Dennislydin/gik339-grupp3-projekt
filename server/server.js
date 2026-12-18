@@ -15,6 +15,17 @@ server
 
 server.listen(3000, () => console.log("Kör på port 3000"));
 
+const db = new Database("./movies.db");
+
+db.prepare(
+  `CREATE TABLE IF NOT EXISTS movies (
+  title TEXT NOT NULL,
+  genre TEXT NOT NULL,
+  description TEXT,
+  rating INTEGER NOT NULL,
+  id INTEGER PRIMARY KEY AUTOINCREMENT)`,
+).run();
+
 server.get("/movies", (req, res) => {
   const data = req.body;
   const db = new Database("./movies.db");
@@ -36,13 +47,10 @@ server.post("/movies", (req, res) => {
       .prepare(
         "INSERT INTO movies (title, genre, description, rating) VALUES (?,?,?,?);",
       )
-      .run(data.title, data.ganre, data.description, data.rating);
-    res.status(201).json({
-      status: "201: Created",
-      resource: data,
-      header: Location,
-    });
+      .run(data.title, data.genre, data.description, data.rating);
+    res.status(201).json(rows);
   } catch (error) {
+    console.error(error);
     res.status(422).json("Gick inte att spara ny film.");
   } finally {
     db.close();
@@ -56,7 +64,7 @@ server.delete("/movies/", (req, res) => {
     const dataDelete = db
       .prepare("DELETE FROM movies WHERE id = ?;")
       .run(data.id);
-    res.status(200).json(`${data.title} togs bort.`);
+    res.status(200).json("Filmen togs bort.");
   } catch (error) {
     res.status(400).json("Gick inte att ta bort filmen.");
   } finally {
