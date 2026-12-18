@@ -13,7 +13,10 @@ navButtons.forEach((button) => {
     switchPage();
   });
 });
-navButtons[1].addEventListener("click", CRUD.printMovies);
+navButtons[1].addEventListener("click", () => {
+  UserInterface.clearElement(document.getElementById("movieList").id);
+  CRUD.getData().then(UserInterface.renderMovies);
+});
 
 function changeUrl(param) {
   console.log(param);

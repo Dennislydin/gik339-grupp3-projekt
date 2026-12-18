@@ -1,9 +1,8 @@
 class CRUD {
-  static async printMovies() {
+  static async getData() {
     const response = await fetch("http://localhost:3000/movies");
     const movies = response.json();
-    movies.forEach((movie) => {
-      UserInterface.newMovie(movie);
-    });
+
+    return movies;
   }
 }
