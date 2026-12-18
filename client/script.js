@@ -1,9 +1,5 @@
 const locationInfo = location;
-const urlParams = new URLSearchParams(locationInfo.search);
 const url = new URL(location.href);
-
-console.log("Location:", location);
-console.log("URL Params:", urlParams);
 
 const navButtons = document.querySelectorAll(".navBtn");
 const pages = document.querySelectorAll(".page");
@@ -14,12 +10,9 @@ console.log(currentPage);
 navButtons.forEach((button) => {
   button.addEventListener("click", (e) => {
     changeUrl(e.target.getAttribute("param"));
+    switchPage();
   });
 });
-
-if ("navigation" in window) {
-  navigation.addEventListener("navigate", switchPage);
-}
 
 function changeUrl(param) {
   console.log(param);
@@ -28,6 +21,7 @@ function changeUrl(param) {
 }
 
 function switchPage() {
+  const urlParams = new URLSearchParams(locationInfo.search);
   if (urlParams.size > 0) {
     if (urlParams.has("page")) {
       currentPage = urlParams.get("page");
@@ -40,4 +34,33 @@ function switchPage() {
       page.classList.remove("hidden");
     }
   });
+}
+
+addEventListener('popstate', switchPage);
+
+switchPage();
+
+// LibraryPage
+
+function newMovie(movie) {
+  const li = document.createElement('li');
+  const h4Title = document.createElement('h4');
+  const pGenre = document.createElement('p');
+  const pDescription = document.createElement('p');
+  const pRating = document.createElement('p');
+  const pId = document.createElement('p');
+
+  h4Title.innerHTML = movie.title;
+  pGenre.innerHTML = movie.genre;
+  pDescription.innerHTML = movie.description;
+  pRating.innerHTML = movie.rating;
+  pId.innerHTML = movie.id;
+
+  if (movie.rating > 3) {
+    pRating.style.color = 'green';
+  }
+
+  li.append(h4Title, pGenre, pDescription, pRating, pId); //?
+  const ul = document.getElementById('movieList');
+  ul.appendChild(li);
 }
